@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nignx
+  labels:
+    app: nignx
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nignx
+  template:
+    metadata:
+      labels:
+        app: nignx
+    spec:
+      containers:
+        - name: nignx-pod
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: NIGNX_ENV
+              value: "aws-lab"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
